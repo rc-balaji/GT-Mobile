@@ -1,0 +1,13 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+.dart_tool/
+.flutter/
+android/local.properties
+*.iml
+.idea/
+
+android/.gradle/
+android/app/build/

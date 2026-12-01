@@ -1,0 +1,39 @@
+name: Build Android APK
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate Android platform scaffolding (first run)
+        run: |
+          if [ ! -d android ]; then
+            flutter create --platforms=android --org com.form --project-name form_gym_tracker .
+          fi
+      - run: flutter pub get
+      - run: flutter analyze
+      - name: Build release APK
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+        run: |
+          if [ -z "$API_BASE_URL" ]; then
+            echo "Missing GitHub Actions secret API_BASE_URL. Add your deployed HTTPS Next.js URL."
+            exit 1
+          fi
+          flutter build apk --release --dart-define=API_BASE_URL="$API_BASE_URL"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: form-gym-tracker-android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
