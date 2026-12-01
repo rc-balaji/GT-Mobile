@@ -25,13 +25,8 @@ jobs:
       - run: flutter analyze
       - name: Build release APK
         env:
-          API_BASE_URL: ${{ secrets.API_BASE_URL }}
-        run: |
-          if [ -z "$API_BASE_URL" ]; then
-            echo "Missing GitHub Actions secret API_BASE_URL. Add your deployed HTTPS Next.js URL."
-            exit 1
-          fi
-          flutter build apk --release --dart-define=API_BASE_URL="$API_BASE_URL"
+          API_BASE_URL: https://gt-web-eight.vercel.app
+        run: flutter build apk --release --dart-define=API_BASE_URL="$API_BASE_URL"
       - uses: actions/upload-artifact@v4
         with:
           name: form-gym-tracker-android-apk
