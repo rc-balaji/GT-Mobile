@@ -3,10 +3,11 @@ description: Personal workout and weight tracking app powered by the FORM Next.j
 publish_to: "none"
 version: 1.0.0+1
 environment:
-  sdk: ">=3.12.0 <4.0.0"
+  sdk: ">=3.13.0 <4.0.0"
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.12.0
   cupertino_icons: ^1.0.8
   http: ^1.3.0
   flutter_secure_storage: ^9.2.4

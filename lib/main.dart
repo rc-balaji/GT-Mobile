@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
@@ -102,7 +102,7 @@ class _SignInScreenState extends State<SignInScreen> {
     SizedBox(width:double.infinity,height:52,child:FilledButton(onPressed:busy?null:submit,style:FilledButton.styleFrom(backgroundColor:lime,foregroundColor:ink),child:Text(busy?'PLEASE WAIT':register?'CREATE ACCOUNT':'SIGN IN',style:const TextStyle(fontWeight:FontWeight.w800,letterSpacing:1)))),const SizedBox(height:18),
     Center(child:TextButton(onPressed:busy?null:()=>setState((){register=!register;error=null;}),child:Text(register?'Already have an account? Sign in':'New here? Create an account',style:const TextStyle(color:lime)))),const SizedBox(height:35),
     const Row(mainAxisAlignment:MainAxisAlignment.center,children:[Icon(Icons.verified_user_outlined,color:muted,size:15),SizedBox(width:7),Text('Secure sign-in through your Next.js server',style:TextStyle(color:muted,fontSize:10))]),
-  ])))));
+  ]))))));
 }
 
 class MainShell extends StatefulWidget {
@@ -239,7 +239,7 @@ class OverviewPage extends StatelessWidget {
       GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:2,childAspectRatio:1.45,crossAxisSpacing:10,mainAxisSpacing:10,children:[
         KpiCard(label:'TOTAL WORKOUTS',value:'${workouts.length}',hint:'$monthCount this month',icon:Icons.fitness_center),KpiCard(label:'THIS WEEK',value:'$weekCount',hint:'Sessions since Monday',icon:Icons.bolt_outlined),KpiCard(label:'CURRENT WEIGHT',value:latest==null?'—':'${latest.weightKg.toStringAsFixed(1)} kg',hint:latest==null?'Add your first weigh-in':prettyDate(latest.dateKey),icon:Icons.monitor_weight_outlined),KpiCard(label:'DAY STREAK',value:'$streak',hint:streak==0?'Start a new streak':'Keep the momentum',icon:Icons.local_fire_department_outlined),
       ]),const SizedBox(height:18),
-      Row(children:[Expanded(child:Text('RECENT WORKOUTS',style:TextStyle(color:muted,fontSize:10,letterSpacing:1.3,fontWeight:FontWeight.w700))),TextButton(onPressed:onWorkouts,child:const Text('View all'))]),
+      Row(children:[const Expanded(child:Text('RECENT WORKOUTS',style:TextStyle(color:muted,fontSize:10,letterSpacing:1.3,fontWeight:FontWeight.w700))),TextButton(onPressed:onWorkouts,child:const Text('View all'))]),
       if(workouts.isEmpty) EmptyPanel(text:'Your log is waiting. Add your first workout.',action:'LOG WORKOUT',onPressed:onAddWorkout)
       else ...workouts.take(3).map((w)=>WorkoutTile(item:w,onEdit:onWorkouts,onDelete:onWorkouts,onCopy:()=>onCopy(w))),
       const SizedBox(height:12),Row(children:[Expanded(child:OutlinedButton.icon(onPressed:onAddWorkout,icon:const Icon(Icons.add),label:const Text('Log workout'))),const SizedBox(width:10),Expanded(child:OutlinedButton.icon(onPressed:onAddWeight,icon:const Icon(Icons.monitor_weight_outlined),label:const Text('Add weight')))]),
